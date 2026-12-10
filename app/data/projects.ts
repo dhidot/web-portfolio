@@ -24,8 +24,13 @@ export type ProjectCaseStudy = {
   learned: string[];
 };
 
+export type ProjectStackGroup = {
+  layer: string;
+  items: string[];
+};
+
 export type Project = {
-  slug: "fina" | "recruitment-system";
+  slug: "careertrack" | "fina" | "recruitment-system";
   title: string;
   category: string;
   description: string;
@@ -41,10 +46,161 @@ export type Project = {
   };
   preview?: ProjectPreview;
   secondaryPreview?: ProjectPreviewFrame;
+  /** Public URL of a live product, shown as a link on the case study page. */
+  liveUrl?: string;
+  /** Tech stack by layer, shown as its own section on the case study page. */
+  stack?: ProjectStackGroup[];
   caseStudy: ProjectCaseStudy;
 };
 
 export const projects: Project[] = [
+  {
+    slug: "careertrack",
+    title: "CareerTrack",
+    category: "Personal Product · Live",
+    description:
+      "A job application tracker where every application has its own steps, a clear status, and a place on a board. Live at careertrack.dev.",
+    role: "Solo Developer",
+    contribution:
+      "Designed, built, and deployed the whole product on my own: four backend services, a Next.js frontend with an admin CMS, and the cloud setup behind it.",
+    highlights: [
+      "Microservices",
+      "Token-based auth",
+      "CI/CD to AWS",
+    ],
+    flow: ["Sign up", "Track applications", "Move on the board"],
+    technologies: [
+      "Java 21",
+      "Spring Boot",
+      "Next.js",
+      "PostgreSQL",
+      "Docker",
+      "AWS",
+    ],
+    year: "2026",
+    accent: {
+      color: "#C7F070",
+      background: "#15181B",
+    },
+    preview: {
+      src: "/projects/careertrack-home.png",
+      alt: "CareerTrack home page with the headline \"Your job search, organized\" and a preview of the dashboard.",
+      caption: "Live product · careertrack.dev",
+      width: 1210,
+      height: 1000,
+      objectFit: "contain",
+    },
+    secondaryPreview: {
+      src: "/projects/careertrack-login.png",
+      alt: "CareerTrack sign-in page.",
+    },
+    liveUrl: "https://careertrack.dev",
+    stack: [
+      {
+        layer: "Backend services",
+        items: [
+          "Java 21",
+          "Spring Boot 4",
+          "Spring Security",
+          "Spring Data JPA",
+          "Flyway",
+        ],
+      },
+      {
+        layer: "API gateway",
+        items: [
+          "Spring Cloud Gateway",
+          "OAuth2 Resource Server",
+          "Bucket4j rate limiting",
+        ],
+      },
+      {
+        layer: "Auth & security",
+        items: [
+          "JWT (RS256) with JWKS",
+          "Token revocation list",
+          "Admin 2FA",
+          "Cloudflare Turnstile",
+        ],
+      },
+      {
+        layer: "Frontend",
+        items: [
+          "Next.js 16",
+          "React 19",
+          "TypeScript",
+          "Tailwind CSS 4",
+          "Zod",
+          "Turborepo",
+        ],
+      },
+      {
+        layer: "Data & storage",
+        items: [
+          "PostgreSQL",
+          "Cloudflare R2 (CV files)",
+          "Daily backups to AWS S3",
+        ],
+      },
+      {
+        layer: "Infrastructure",
+        items: [
+          "AWS EC2",
+          "Docker Compose",
+          "AWS SES (email)",
+          "Vercel",
+          "systemd watchdog",
+        ],
+      },
+      {
+        layer: "CI/CD & testing",
+        items: [
+          "GitHub Actions",
+          "GitHub Container Registry",
+          "JUnit + Testcontainers",
+          "Vitest",
+        ],
+      },
+    ],
+    caseStudy: {
+      overview:
+        "CareerTrack helps people keep their job search in one place. Each application gets its own steps, a status, notes, and history, and can be moved along a board. Users can also store one CV, write templates, and export or delete their data at any time.",
+      problem:
+        "Job seekers often track applications in a spreadsheet that falls out of date. Each company has a different process, so a fixed list of statuses does not fit. The product also had to be safe to open to the public: real accounts, real emails, and personal data.",
+      responsibilities: [
+        "Built four Spring Boot services: API gateway, auth, career data, and email notifications.",
+        "Built the Next.js user app and a separate admin CMS in one Turborepo.",
+        "Set up the AWS server, Docker images, database backups, and monitoring alerts.",
+        "Wrote automated tests for each service and set up CI/CD with an approval step before production.",
+      ],
+      approach: [
+        {
+          title: "Verify every request twice",
+          description:
+            "The auth service signs tokens with RS256 and publishes its public keys (JWKS). The gateway and each service check the token on their own, and a revocation list lets signed-out tokens stop working within seconds.",
+        },
+        {
+          title: "Small services, clear jobs",
+          description:
+            "Auth owns accounts, career owns application data, and notification only sends email. The gateway is the single public entry point and adds rate limits per user and per client.",
+        },
+        {
+          title: "Safe releases",
+          description:
+            "Each merge runs the tests, builds a Docker image, and waits for my approval before it becomes production. Only the newest commit on main can be published, so an old build cannot roll production back by accident.",
+        },
+      ],
+      outcome: [
+        "Live at careertrack.dev with sign-up, email verification, password reset, and account deletion.",
+        "Admin CMS at a separate address, protected by two-factor sign-in.",
+        "Daily database backups and email alerts when the server has a problem.",
+      ],
+      learned: [
+        "Running a public product means planning for abuse, lost passwords, and data requests, not just the main features.",
+        "Clear boundaries between services make each part easier to test and to change without breaking the others.",
+      ],
+    },
+  },
   {
     slug: "fina",
     title: "FINA",
@@ -200,3 +356,18 @@ export const projects: Project[] = [
     },
   },
 ];
+
+/** Looks up a project by slug. Pages use this so reordering the list never shows the wrong project. */
+export function getProject(slug: Project["slug"]): Project {
+  const project = projects.find((item) => item.slug === slug);
+  if (!project) {
+    throw new Error(`Unknown project: ${slug}`);
+  }
+  return project;
+}
+
+/** The project after this one in the list, wrapping back to the first. */
+export function getNextProject(slug: Project["slug"]): Project {
+  const index = projects.findIndex((item) => item.slug === slug);
+  return projects[(index + 1) % projects.length];
+}

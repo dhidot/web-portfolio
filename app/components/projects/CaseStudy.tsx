@@ -18,7 +18,7 @@ export default function CaseStudy({ project, nextProject }: CaseStudyProps) {
           className="mx-auto max-w-5xl px-6"
         >
           <div
-            className="relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-2xl border border-[var(--border)] shadow-2xl"
+            className="relative flex aspect-square items-center sm:aspect-[16/10] justify-center overflow-hidden rounded-2xl border border-[var(--border)] shadow-2xl"
             style={{ backgroundColor: project.accent.background }}
           >
             <div
@@ -57,7 +57,10 @@ export default function CaseStudy({ project, nextProject }: CaseStudyProps) {
                 {[preview, project.secondaryPreview].filter(Boolean).map((frame, index) => (
                   <div
                     key={frame!.src}
-                    className="overflow-hidden rounded-lg border border-white/20 bg-[#f7f7f4] shadow-2xl"
+                    className={`overflow-hidden rounded-lg border border-white/20 bg-[#f7f7f4] shadow-2xl ${
+                      // Two stacked frames do not fit the 16:10 box on phones.
+                      index === 1 ? "hidden sm:block" : ""
+                    }`}
                     style={{ transform: index === 1 ? "translateY(12px)" : undefined }}
                   >
                     <div className="flex h-7 items-center gap-1.5 border-b border-black/10 px-3">
@@ -100,6 +103,38 @@ export default function CaseStudy({ project, nextProject }: CaseStudyProps) {
             {caseStudy.overview}
           </p>
         </section>
+
+        {project.stack && (
+          <section className="mt-20 border-t border-[var(--border)] pt-10">
+            <h2 className="font-mono text-[10px] uppercase tracking-[0.25em] text-[var(--text-secondary)]">
+              Tech stack
+            </h2>
+            <dl className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--border)] sm:grid-cols-2">
+              {project.stack.map((group) => (
+                <div
+                  key={group.layer}
+                  className="bg-[var(--background)] p-6 sm:p-7 sm:odd:last:col-span-2"
+                >
+                  <dt className="text-base font-medium tracking-tight">
+                    {group.layer}
+                  </dt>
+                  <dd className="mt-4">
+                    <ul className="flex flex-wrap gap-2">
+                      {group.items.map((item) => (
+                        <li
+                          key={item}
+                          className="rounded-full border border-[var(--border)] px-3 py-1.5 text-xs text-[var(--muted)]"
+                        >
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
 
         <section className="mt-20 grid gap-8 border-t border-[var(--border)] pt-10 md:grid-cols-[0.35fr_1fr]">
           <h2 className="font-mono text-[10px] uppercase tracking-[0.25em] text-[var(--text-secondary)]">
