@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import CaseStudy from "../../components/projects/CaseStudy";
 import ProjectHeader from "../../components/projects/ProjectHeader";
 import Footer from "../../components/layout/Footer";
-import { projects } from "../../data/projects";
+import { getNextProject, getProject } from "../../data/projects";
 
 export const metadata: Metadata = {
   title: "FINA — Chandra Nindhito",
@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 };
 
 export default function FinaProjectPage() {
-  const project = projects[0];
-  const nextProject = projects[1];
+  const project = getProject("fina");
+  const nextProject = getNextProject("fina");
 
   return (
     <main className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">

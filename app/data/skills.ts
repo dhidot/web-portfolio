@@ -8,6 +8,7 @@ import {
   FaDocker,
   FaGitAlt,
   FaLinux,
+  FaAws,
 } from "react-icons/fa";
 
 import {
@@ -18,6 +19,9 @@ import {
   SiRedis,
   SiRabbitmq,
   SiSwagger,
+  SiNextdotjs,
+  SiReact,
+  SiGithubactions,
 } from "react-icons/si";
 
 import {
@@ -65,6 +69,16 @@ export const skillGroups = [
         name: "Angular",
         icon: FaAngular,
         color: "#DD0031",
+        },
+        {
+        name: "Next.js",
+        icon: SiNextdotjs,
+        color: "#8A8A8A",
+        },
+        {
+        name: "React",
+        icon: SiReact,
+        color: "#61DAFB",
         },
         {
         name: "TypeScript",
@@ -137,6 +151,16 @@ export const skillGroups = [
         name: "Swagger",
         icon: SiSwagger,
         color: "#85EA2D",
+        },
+        {
+        name: "AWS",
+        icon: FaAws,
+        color: "#FF9900",
+        },
+        {
+        name: "GitHub Actions",
+        icon: SiGithubactions,
+        color: "#2088FF",
         }
     ],
   },

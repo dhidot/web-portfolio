@@ -47,6 +47,18 @@ export default function ProjectHeader({ project }: ProjectHeaderProps) {
           <p className="mt-8 max-w-2xl text-lg leading-8 text-[var(--muted)] sm:text-xl">
             {project.description}
           </p>
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-10 inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--foreground)] px-6 text-sm font-medium text-[var(--background)] transition-opacity hover:opacity-85"
+            >
+              Visit live site
+              <span aria-hidden="true">↗</span>
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          )}
         </div>
 
         <dl className="mt-14 grid gap-8 border-t border-[var(--border)] pt-8 sm:grid-cols-3">
